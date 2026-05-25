@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY LOVE!</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Raleway:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+        :root { --vh: 1vh; }
+        body { font-family: 'Raleway', sans-serif; }
+        .heading-font { font-family: 'Playfair Display', serif; }
+        .page { display: none; min-height: calc(100 * min(var(--vh, 1vh), 1vh)); }
+        .page.active { display: flex; }
+        @keyframes float-heart {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        .floating-heart {
+            position: fixed; bottom: -50px; animation: float-heart 4s ease-in forwards;
+            font-size: 2rem; pointer-events: none;
+        }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .pulse { animation: pulse 1.5s infinite; }
+        .heart-btn { transition: transform 0.2s; cursor: pointer; }
+        .heart-btn:hover { transform: scale(1.2); }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+        .fade-in { animation: fadeIn 0.8s ease forwards; }
+    </style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="w-full overflow-x-hidden" style="background: linear-gradient(135deg, rgb(26, 0, 0), rgb(74, 0, 0), rgb(26, 0, 0));"><!-- Page 1: Landing -->
+  <section id="page-landing" class="page active flex-col items-center justify-center text-center px-6 gap-6">
+   <h1 data-template-id="landing-title" class="canva-text heading-font text-4xl font-bold" style="color: rgb(252, 165, 165); font-weight: bold; font-style: normal; font-size: 36px;">I Have Something For You ✨</h1>
+   <p data-template-id="landing-subtitle" class="canva-text text-lg opacity-80" style="color: rgb(254, 202, 202); font-weight: 400; font-style: normal; font-size: 18px;">But first... let's play a little game.</p><button data-template-id="landing-btn" class="canva-button px-8 py-3 rounded-full font-medium text-lg hover:opacity-90 transition" onclick="showPage('page-game1')" style="background: rgb(153, 27, 27); color: rgb(255, 255, 255); font-weight: 500; font-style: normal; font-size: 18px;">Let's Go</button>
+  </section><!-- Page 2: Game 1 - Find the right heart -->
+  <section id="page-game1" class="page flex-col items-center justify-center text-center px-6 gap-6">
+   <h2 data-template-id="game1-title" class="canva-text heading-font text-3xl font-bold" style="color: rgb(252, 165, 165); font-weight: bold; font-style: normal; font-size: 27px;">Find the Lucky Heart</h2>
+   <p data-template-id="game1-instruction" class="canva-text opacity-80" style="color: rgb(254, 202, 202); font-weight: 400; font-style: normal; font-size: 18px;">One of these hearts holds something special. Pick wisely!</p>
+   <div class="flex gap-6 flex-wrap justify-center" id="hearts-grid"></div>
+   <p id="game1-feedback" class="text-lg font-medium h-8"></p>
+  </section><!-- Page 3: Game 2 - Unscramble -->
+  <section id="page-game2" class="page flex-col items-center justify-center text-center px-6 gap-6">
+   <h2 data-template-id="game2-title" class="canva-text heading-font text-3xl font-bold" style="color: rgb(252, 165, 165); font-weight: bold; font-style: normal; font-size: 27px;">Unscramble the Word</h2>
+   <p data-template-id="game2-instruction" class="canva-text opacity-80" style="color: rgb(254, 202, 202); font-weight: 400; font-style: normal; font-size: 18px;">Rearrange the letters to find the hidden word.</p>
+   <p id="scrambled-word" class="text-3xl font-bold tracking-widest heading-font" style="color:#fca5a5;"></p>
+   <div class="flex gap-2 items-center"><input id="guess-input" type="text" class="px-4 py-2 rounded-lg border-2 border-red-300 focus:border-red-500 outline-none text-center text-lg w-48" placeholder="Your guess..."> <button class="px-5 py-2 rounded-lg font-medium" style="background:#991b1b;color:#fff;" onclick="checkGuess()">Go</button>
+   </div>
+   <p id="game2-feedback" class="text-lg font-medium h-8"></p>
+  </section><!-- Page 4: The Message -->
+  <section id="page-message" class="page flex-col items-center justify-center text-center px-6 py-12 gap-8"><img data-template-id="message-image" class="canva-image w-64 h-64 object-cover rounded-full shadow-2xl" loading="lazy" src="https://i.pinimg.com/736x/14/f6/a6/14f6a61b2322a7bdf302aeafa44d0820.jpg?auto=compress&amp;cs=tinysrgb&amp;w=800">
+   <div class="max-w-2xl">
+    <p data-template-id="love-message" class="canva-text text-lg leading-relaxed" style="color: rgb(254, 202, 202); font-weight: 400; font-style: normal; font-size: 18px;">Hi Love! From the very beginning you have been nothing but real, patient, and consistent with me. Although we have had our trials and our fair share of obstacles to face we are truly blessed to have had each others back through everything. We didn't just get over the tough times but we grow stronger through them, knowing we can take on any challenge that may come our way puts so much confidence in what is to come. You truly are the best teammate I could have asked for and I have never felt so safe, respected, and valued around anyone. I cannot picture sharing life with any one else and there is no longer a doubt within me.</p>
+   </div><button data-template-id="reveal-btn" class="canva-button px-8 py-3 rounded-full font-medium text-lg pulse hover:opacity-90 transition" onclick="showPage('page-yes')" style="background: rgb(153, 27, 27); color: rgb(255, 255, 255); font-weight: 500; font-style: normal; font-size: 18px;">Ready for my answer? 💌</button>
+  </section><!-- Page 5: YES -->
+  <section id="page-yes" class="page flex-col items-center justify-center text-center px-6 gap-6"><img data-template-id="yes-image" class="canva-image w-72 h-48 object-cover rounded-2xl shadow-2xl" loading="lazy" src="https://i.pinimg.com/1200x/b8/e3/b0/b8e3b05d5961242edc36730c0d92bef5.jpg?auto=compress&amp;cs=tinysrgb&amp;w=800">
+   <h1 data-template-id="yes-title" class="canva-text heading-font text-5xl font-bold" style="color: rgb(252, 165, 165); font-weight: bold; font-style: normal; font-size: 36px;">It's a YES my love! 💖 </h1>
+   <p data-template-id="yes-subtitle" class="canva-text text-xl opacity-90" style="color: rgb(254, 202, 202); font-weight: 400; font-style: normal; font-size: 18px;">I'm so excited for all the memories, growth, and adventures ahead of us.</p>
+  </section>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const page = document.getElementById(id);
+            page.classList.add('active');
+            if (id === 'page-yes') spawnHearts();
+        }
+
+        // Game 1: Pick the correct heart (3rd one)
+        (function() {
+            const grid = document.getElementById('hearts-grid');
+            const correct = Math.floor(Math.random() * 6);
+            for (let i = 0; i < 6; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'heart-btn text-5xl';
+                btn.textContent = '❤️';
+                btn.setAttribute('aria-label', 'Heart ' + (i+1));
+                const idx = i;
+                btn.onclick = () => {
+                    if (idx === correct) {
+                        document.getElementById('game1-feedback').textContent = '✨ Perfect!';
+                        document.getElementById('game1-feedback').style.color = '#fca5a5';
+                        setTimeout(() => showPage('page-game2'), 800);
+                    } else {
+                        document.getElementById('game1-feedback').textContent = 'Try again 💫';
+                        document.getElementById('game1-feedback').style.color = '#fca5a5';
+                    }
+                };
+                grid.appendChild(btn);
+            }
+        })();
+
+        // Game 2: Unscramble
+        const word = 'FOREVER';
+        const scrambled = word.split('').sort(() => Math.random() - 0.5).join('');
+        document.getElementById('scrambled-word').textContent = scrambled;
+
+        function checkGuess() {
+            const guess = document.getElementById('guess-input').value.trim().toUpperCase();
+            if (guess === word) {
+                document.getElementById('game2-feedback').textContent = '🎉 You got it!';
+                document.getElementById('game2-feedback').style.color = '#fca5a5';
+                setTimeout(() => showPage('page-message'), 800);
+            } else {
+                document.getElementById('game2-feedback').textContent = 'Not quite, try again!';
+                document.getElementById('game2-feedback').style.color = '#fca5a5';
+            }
+        }
+        document.getElementById('guess-input').addEventListener('keydown', e => { if(e.key==='Enter') checkGuess(); });
+
+        // Floating hearts
+        function spawnHearts() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.className = 'floating-heart';
+                    h.textContent = ['❤️','💕','💖','♥️'][Math.floor(Math.random()*4)];
+                    h.style.left = Math.random() * 100 + 'vw';
+                    h.style.animationDuration = (3 + Math.random()*3) + 's';
+                    document.body.appendChild(h);
+                    setTimeout(() => h.remove(), 6000);
+                }, i * 300);
+            }
+        }
+    </script>
+ <script>
+                    (function()
+                    {function c()
+                    {var b=a.contentDocument||a.contentWindow.document;
+                    if(b){var d=b.createElement('script');
+                    d.innerHTML="window.__CF$cv$params={r:'a0161d44a83fc50c',t:'MTc3OTcyODYxNQ=='};
+                    var a=document.createElement('script');
+                    a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';
+                    document.getElementsByTagName('head')[0].appendChild(a);";
+                    b.getElementsByTagName('head')[0]
+                    .appendChild(d)
+                    }}
+                    if(document.body)
+                    {var a=document.createElement('iframe');
+                    a.height=1;
+                    a.width=1;
+                    a.style.position='absolute';
+                    a.style.top=0;
+                    a.style.left=0;
+                    a.style.border='none';
+                    a.style.visibility='hidden';
+                    document.body.appendChild(a);
+                    if('loading'!==document.readyState)c();
+                    else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);
+                    else{var e=document.onreadystatechange||function(){};
+                    document.onreadystatechange=function(b){e(b);
+                    'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();
+
+ </script>
+</body>
+</html>
